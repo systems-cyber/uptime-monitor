@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write # needed to save state.json back to the repo
+  id-token: write # lets the status page verify that results really come from this workflow
 
 concurrency:
   group: uptime-check
@@ -41,6 +42,7 @@ jobs:
           TIMEZONE: UTC # time zone used in emails, e.g. Africa/Lagos or Europe/London
           TEST_ALERT: ${{ inputs.test_alert && '1' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          STATUS_INGEST_URL: https://uptime-status-sooty.vercel.app/api/ingest # the status page (status-page/ folder)
         run: node check.mjs
 
       - name: Save state if it changed

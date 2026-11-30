@@ -38,6 +38,7 @@ const AU_CHECK = env.AU_CHECK !== '0';
 const GLOBALPING_API = env.GLOBALPING_API || 'https://api.globalping.io/v1';
 const GLOBALPING_TOKEN = env.GLOBALPING_TOKEN; // optional: raises Globalping's free limit
 const DOH_RESOLVERS = (env.DOH_RESOLVERS || 'https://cloudflare-dns.com/dns-query,https://dns.google/resolve').split(',');
+const STATUS_INGEST_URL = env.STATUS_INGEST_URL; // optional: the status page that receives each run's results
 const KEEPALIVE_MS = 7 * 24 * 60 * 60 * 1000; // touch state.json weekly so GitHub keeps the schedule on
 const DEFAULT_USER_AGENT = env.GITHUB_REPOSITORY
   ? `uptime-check/1.0 (+${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY})`
@@ -617,6 +618,39 @@ const notify = (events, now) =>
     `${events.length} change(s)`,
   );
 
+// ---------- Status page ----------
+
+// GitHub signs a short-lived identity token for this workflow run; the status page checks it,
+// so no shared secret is needed. STATUS_INGEST_TOKEN is only for local testing.
+async function identityToken() {
+  const { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: token } = env;
+  if (!url || !token) return env.STATUS_INGEST_TOKEN || null;
+  const res = await fetch(`${url}&audience=uptime-status`, {
+    headers: { authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) throw new Error(`GitHub did not issue an identity token (HTTP ${res.status})`);
+  return (await res.json()).value;
+}
+
+// Never fails the run: the status page is a convenience, the email alerts are what matter.
+async function updateStatusPage(payload) {
+  if (!STATUS_INGEST_URL || DRY_RUN) return;
+  try {
+    const token = await identityToken();
+    if (!token) return console.log('Status page: skipped (no identity token; is "id-token: write" set?)');
+    const res = await fetch(STATUS_INGEST_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(20000),
+    });
+    console.log(res.ok ? 'Status page updated' : `Status page update failed: HTTP ${res.status} (alerts are not affected)`);
+  } catch (err) {
+    console.log(`Status page update failed: ${err.message} (alerts are not affected)`);
+  }
+}
+
 // Run by hand with "Send a test alert" ticked: proves GitHub -> n8n -> email works
 // without checking any site or touching state.json.
 async function sendTestAlert(now) {
@@ -645,6 +679,7 @@ async function main() {
 
   const nextSites = {};
   const events = [];
+  const report = [];
 
   sites.forEach((site, i) => {
     const r = results[i];
@@ -689,6 +724,27 @@ async function main() {
       }
     }
 
+    const note = !r.down && !r.github.ok
+      ? (r.australia.ok
+        ? `The US check failed (${r.github.error}), but the site works from Australia, so it counts as up.`
+        : `The US check was shown a bot check or a nearly empty page (${r.github.error}), which alone doesn't count as down.`)
+      : r.australia.note ? `Note: ${r.australia.note}.` : null;
+    report.push({
+      id: site.id,
+      name: site.name,
+      url: site.url,
+      status: next.status === 'down' ? 'down' : r.down ? 'failing' : 'up',
+      problem: r.down ? r.problem : null,
+      detail: r.down ? r.detail : null,
+      note,
+      failingSince: next.failingSince,
+      checks,
+      usMs: r.github.ok ? r.github.ms : null,
+      auMs: r.australia.ok ? r.australia.ms ?? null : null,
+      auWhere: r.australia.where ?? null,
+      certDays: r.certExpires ? Math.floor((r.certExpires - now) / 86_400_000) : null,
+    });
+
     if (r.certExpires) {
       const days = Math.floor((r.certExpires - now) / 86_400_000);
       const expires = r.certExpires.toISOString();
@@ -700,6 +756,8 @@ async function main() {
     }
     nextSites[site.id] = next;
   });
+
+  await updateStatusPage({ checkedAt: now.toISOString(), runUrl: RUN_URL, sites: report });
 
   // If this throws (n8n down, bad URL), state is NOT saved, so the next run retries
   // the alert, and the failed run makes GitHub email you as a backup.

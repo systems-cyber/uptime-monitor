@@ -1,0 +1,5 @@
+node_modules/
+.claude/
+status-page/.vercel/
+status-page/.env*
+status-page/.local/

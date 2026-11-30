@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Website status</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <p id="boot" class="boot">Loading…</p>
+
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Website status</div>
+      <h1>Sign in</h1>
+      <p class="muted">See which client websites are up, and any recent downtime.</p>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button id="login-button" type="submit" class="primary">Sign in</button>
+    </form>
+  </main>
+
+  <div id="dashboard" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Website status</div>
+        <div class="topbar-actions">
+          <span id="updated" class="muted small"></span>
+          <button id="refresh" type="button" class="ghost">Refresh</button>
+          <button id="logout" type="button" class="ghost">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="summary" class="summary" aria-live="polite"></section>
+
+      <section class="controls" aria-label="Filter websites">
+        <div class="filters" id="filters">
+          <button type="button" data-filter="all" aria-pressed="true">All <span class="count" data-count="total"></span></button>
+          <button type="button" data-filter="down" aria-pressed="false">Down <span class="count" data-count="down"></span></button>
+          <button type="button" data-filter="failing" aria-pressed="false">Issues <span class="count" data-count="failing"></span></button>
+          <button type="button" data-filter="up" aria-pressed="false">Up <span class="count" data-count="up"></span></button>
+        </div>
+        <input id="search" type="search" placeholder="Search websites" aria-label="Search websites" autocomplete="off">
+      </section>
+
+      <section class="card sites" aria-label="Websites">
+        <div class="sites-head" aria-hidden="true">
+          <span>Website</span><span>Last 24 hours</span><span>Uptime 24h · 7d · 30d</span><span>Last downtime</span><span></span>
+        </div>
+        <ul id="site-list" class="site-list"></ul>
+        <p id="no-match" class="empty-note" hidden>No websites match.</p>
+      </section>
+
+      <section class="incidents" aria-labelledby="incidents-title">
+        <h2 id="incidents-title">Downtime in the last 30 days</h2>
+        <div class="card"><ul id="incident-list" class="incident-list"></ul></div>
+      </section>
+
+      <footer id="footer" class="footer"></footer>
+    </main>
+  </div>
+</body>
+</html>
