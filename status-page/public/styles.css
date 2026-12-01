@@ -62,16 +62,6 @@ button, input { font: inherit; color: inherit; }
 
 /* Buttons */
 button { cursor: pointer; }
-.primary {
-  width: 100%;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 14px;
-  background: var(--text);
-  color: var(--surface);
-  font-weight: 600;
-}
-.primary:disabled { opacity: 0.6; cursor: progress; }
 .ghost {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -88,22 +78,6 @@ button { cursor: pointer; }
   background: radial-gradient(circle at center, var(--up-block) 0 35%, transparent 36%), var(--up-bg);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--up-block) 35%, transparent);
 }
-
-/* Login */
-.login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
-.login-card {
-  width: 100%; max-width: 380px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 28px 24px; box-shadow: var(--shadow);
-}
-.login-card h1 { font-size: 22px; margin: 22px 0 4px; letter-spacing: -0.02em; }
-.login-card p { margin: 0 0 20px; }
-.login-card label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-.login-card input {
-  width: 100%; padding: 10px 12px; margin-bottom: 14px;
-  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
-}
-.form-error { color: var(--down); font-size: 14px; margin: -4px 0 14px !important; }
 
 /* Top bar */
 .topbar {

@@ -1,6 +1,5 @@
 // Local preview: node scripts/preview.mjs demo|real
 // demo: made-up data from seed-demo.mjs (port 3001). real: data sent by a local run of check.mjs (port 3002).
-// The local test password comes from DASHBOARD_PASSWORD in .env.local (not committed, not deployed).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

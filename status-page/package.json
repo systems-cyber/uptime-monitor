@@ -2,7 +2,7 @@
   "name": "uptime-status",
   "private": true,
   "type": "module",
-  "description": "Password-protected status page for the uptime monitor",
+  "description": "Status page for the uptime monitor",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "test": "node scripts/test.mjs"

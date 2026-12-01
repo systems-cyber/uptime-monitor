@@ -13,18 +13,6 @@
 <body>
   <p id="boot" class="boot">Loading…</p>
 
-  <main id="login" class="login" hidden>
-    <form id="login-form" class="login-card">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Website status</div>
-      <h1>Sign in</h1>
-      <p class="muted">See which client websites are up, and any recent downtime.</p>
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
-      <p id="login-error" class="form-error" role="alert" hidden></p>
-      <button id="login-button" type="submit" class="primary">Sign in</button>
-    </form>
-  </main>
-
   <div id="dashboard" hidden>
     <header class="topbar">
       <div class="topbar-inner">
@@ -32,7 +20,6 @@
         <div class="topbar-actions">
           <span id="updated" class="muted small"></span>
           <button id="refresh" type="button" class="ghost">Refresh</button>
-          <button id="logout" type="button" class="ghost">Sign out</button>
         </div>
       </div>
     </header>

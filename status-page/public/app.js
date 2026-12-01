@@ -53,49 +53,38 @@
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
   // ---------- data ----------
-  async function load({ quiet } = {}) {
+  async function load() {
     let res;
     try {
-      res = await fetch('/api/status', { cache: 'no-store', credentials: 'same-origin' });
+      res = await fetch('/api/status', { cache: 'no-store' });
     } catch {
-      if (!quiet) showLogin('Could not reach the server. Check your connection and try again.');
-      return;
+      return failed('Could not reach the server. Check your connection.');
     }
-    if (res.status === 401) {
-      const body = await res.json().catch(() => ({}));
-      showLogin(body.passwordConfigured === false ? 'The password has not been set up yet.' : null);
-      return;
-    }
-    if (!res.ok) {
-      if (!quiet) showLogin(`The server returned an error (${res.status}). Try again in a minute.`);
-      return;
-    }
+    if (!res.ok) return failed(`The server returned an error (${res.status}).`);
     state.data = await res.json();
     showDashboard();
     render();
   }
 
+  // Keeps showing the last results if a refresh fails, and tries again every minute.
+  function failed(message) {
+    schedule();
+    if (state.data) {
+      $('updated').textContent = 'Could not refresh, retrying';
+      return;
+    }
+    $('boot').hidden = false;
+    $('boot').textContent = `${message} Trying again every minute.`;
+  }
+
   function schedule() {
     clearInterval(state.timer);
-    state.timer = setInterval(() => load({ quiet: true }), REFRESH_MS);
+    state.timer = setInterval(load, REFRESH_MS);
   }
 
   // ---------- screens ----------
-  function showLogin(message) {
-    clearInterval(state.timer);
-    $('boot').hidden = true;
-    $('dashboard').hidden = true;
-    $('login').hidden = false;
-    const error = $('login-error');
-    error.hidden = !message;
-    error.textContent = message ?? '';
-    $('password').focus();
-    $('password').select();
-  }
-
   function showDashboard() {
     $('boot').hidden = true;
-    $('login').hidden = true;
     $('dashboard').hidden = false;
     schedule();
   }
@@ -296,39 +285,6 @@
   }
 
   // ---------- events ----------
-  $('login-form').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const button = $('login-button');
-    button.disabled = true;
-    button.textContent = 'Signing in…';
-    try {
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ password: $('password').value }),
-        credentials: 'same-origin',
-      });
-      if (res.ok) {
-        $('password').value = '';
-        await load();
-      } else {
-        const body = await res.json().catch(() => ({}));
-        showLogin(body.error ?? 'Could not sign in.');
-      }
-    } catch {
-      showLogin('Could not reach the server. Check your connection and try again.');
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Sign in';
-    }
-  });
-
-  $('logout').addEventListener('click', async () => {
-    await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
-    state.data = null;
-    showLogin(null);
-  });
-
   $('refresh').addEventListener('click', () => load());
 
   $('filters').addEventListener('click', (event) => {
@@ -347,7 +303,7 @@
   // Keep "x min ago" fresh between refreshes, and refresh straight away when the tab comes back.
   setInterval(() => { if (state.data && !$('dashboard').hidden) render(); }, 30_000);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && !$('dashboard').hidden) load({ quiet: true });
+    if (document.visibilityState === 'visible' && !$('dashboard').hidden) load();
   });
 
   load();

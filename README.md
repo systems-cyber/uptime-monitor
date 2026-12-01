@@ -131,7 +131,7 @@ When the token expires, GitHub starts answering 401 and cron-job.org emails you.
 
 ## Status page
 
-`status-page/` is a small password-protected dashboard on Vercel (Zego Digital team, project `uptime-status`, live at `status.xodigital.app`). It shows:
+`status-page/` is a small public dashboard on Vercel (Zego Digital team, project `uptime-status`, live at `status.xodigital.app`). It shows:
 - every site, with whether it is up, having issues or down right now
 - a 24-hour history bar for each site
 - uptime for the last 24 hours, 7 days and 30 days
@@ -140,8 +140,8 @@ When the token expires, GitHub starts answering 401 and cron-job.org emails you.
 It refreshes every minute and warns if no check has arrived for 15 minutes.
 
 - **How it gets data:** after each check the workflow sends the results to `STATUS_INGEST_URL`. The page only accepts them with the signed identity token GitHub gives this workflow on `main` (`id-token: write`), so there is no shared secret to manage. Results are kept in a private Vercel Blob file, never in this public repo.
-- **Sign-in:** one shared password, the `DASHBOARD_PASSWORD` environment variable in the Vercel project. Sessions last 30 days. To change the password, change the variable and redeploy; that signs everyone out. Until the variable is set, no one can sign in.
-- **Public health check:** `/api/health` shows only when the last check arrived and how many sites it covered, with no names.
+- **No sign-in:** anyone with the link can see the page, including the site names and addresses. Search engines are told not to index it. Only the workflow can change what it shows.
+- **Health check:** `/api/health` shows only when the last check arrived and how many sites it covered, for a quick automated check.
 - **If the page is down, alerts still work:** the workflow never fails because of the status page.
 - **Deploy:** `cd status-page && vercel deploy --prod`. Local preview and tests: `node scripts/test.mjs`, `node scripts/seed-demo.mjs`, `node scripts/preview.mjs demo`.
 

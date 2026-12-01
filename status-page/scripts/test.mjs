@@ -1,7 +1,7 @@
-// Local end-to-end tests: starts the dev server and checks sign-in, who may send results,
+// Local end-to-end tests: starts the dev server and checks who may send results,
 // and how downtime and uptime are worked out. Run: node scripts/test.mjs
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,11 +11,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = mkdtempSync(path.join(tmpdir(), 'uptime-status-test-'));
 const PORT = 3917;
 const BASE = `http://localhost:${PORT}`;
-const PASSWORD = 'local-test-only'; // test value for this local server
 const token = makeSigner(`${dir}/jwks.json`);
 const server = spawn(process.execPath, ['scripts/dev-server.mjs'], {
   cwd: root,
-  env: { ...process.env, ...serverEnv(PORT, dir), DASHBOARD_PASSWORD: PASSWORD },
+  env: { ...process.env, ...serverEnv(PORT, dir) },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 await new Promise((resolve) => server.stdout.once('data', resolve));
@@ -38,16 +37,11 @@ const site = (id, status, extra = {}) => ({
 const run = (minutes, sites) => ({ checkedAt: iso(minutes), runUrl: 'https://github.com/x/y/actions/runs/1', sites });
 
 try {
-  // Sign-in
-  check('status needs sign-in', (await fetch(`${BASE}/api/status`)).status === 401);
-  check('wrong password refused', (await post('/api/login', { password: 'nope' })).status === 401);
-  const login = await post('/api/login', { password: PASSWORD });
-  const cookie = login.headers.get('set-cookie')?.split(';')[0];
-  check('right password signs in', login.status === 204 && Boolean(cookie));
-  check('cookie is HttpOnly and Secure', /HttpOnly/.test(login.headers.get('set-cookie')) && /Secure/.test(login.headers.get('set-cookie')));
-  const view = async () => (await fetch(`${BASE}/api/status`, { headers: { cookie } })).json();
+  // The page is public: no sign-in
+  const view = async () => (await fetch(`${BASE}/api/status`)).json();
+  check('status open without sign-in', (await fetch(`${BASE}/api/status`)).status === 200);
+  check('sign-in endpoints gone', (await post('/api/login', { password: 'x' })).status === 404 && (await post('/api/logout', {})).status === 404);
   check('empty state before any check', (await view()).empty === true);
-  check('forged cookie refused', (await fetch(`${BASE}/api/status`, { headers: { cookie: 'uptime_session=9999999999999.forged' } })).status === 401);
 
   // Who may send results
   const body = run(0, [site('alpha', 'up'), site('bravo', 'up')]);
@@ -113,11 +107,7 @@ try {
   const health = await (await fetch(`${BASE}/api/health`)).json();
   check('health shows last check and count', health.lastCheck === iso(50) && health.sites === 1);
   check('health shows no site names', !JSON.stringify(health).includes('example'));
-  check('stored data has no session secrets', !readFileSync(`${dir}/data.json`, 'utf8').includes(PASSWORD));
 
-  // Sign out
-  const out = await post('/api/logout', {});
-  check('sign out clears the cookie', /Max-Age=0/.test(out.headers.get('set-cookie') ?? ''));
 } finally {
   server.kill();
 }
