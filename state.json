@@ -99,8 +99,8 @@
     },
     "59651cde28d3": {
       "status": "up",
-      "fails": 2,
-      "failingSince": "2026-12-01T09:20:18.424Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "008b4d36c83c": {
