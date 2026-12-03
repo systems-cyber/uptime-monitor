@@ -9,8 +9,8 @@
     },
     "07830f7e7d3c": {
       "status": "up",
-      "fails": 2,
-      "failingSince": "2026-12-03T17:30:16.664Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "f00b28c246ef": {
