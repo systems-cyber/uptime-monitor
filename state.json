@@ -21,8 +21,8 @@
     },
     "a8bac9447909": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2026-12-03T21:10:12.706Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "86c6fcb41924": {
