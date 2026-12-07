@@ -86,7 +86,7 @@
       "certWarned": null
     },
     "b03b9d41ab7d": {
-      "status": "up",
+      "status": "down",
       "fails": 2,
       "failingSince": "2026-12-07T14:05:11.183Z",
       "certWarned": null
