@@ -33,14 +33,14 @@
     },
     "15b0cca3fb6a": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2026-12-07T01:05:09.264Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "f3bd40561205": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-07T01:10:16.065Z",
       "certWarned": null
     },
     "1485accb2a4e": {
