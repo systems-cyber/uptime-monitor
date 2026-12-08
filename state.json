@@ -33,8 +33,8 @@
     },
     "15b0cca3fb6a": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-08T01:20:13.677Z",
       "certWarned": null
     },
     "f3bd40561205": {
@@ -93,8 +93,8 @@
     },
     "60732ec6b10f": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-08T01:20:13.677Z",
       "certWarned": null
     },
     "59651cde28d3": {
