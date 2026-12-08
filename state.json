@@ -51,14 +51,14 @@
     },
     "a2d52e4ebbde": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-08T04:40:12.831Z",
       "certWarned": null
     },
     "ab11af1622d6": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-08T04:40:12.831Z",
       "certWarned": null
     },
     "ca072974b613": {
