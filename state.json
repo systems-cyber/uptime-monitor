@@ -57,8 +57,8 @@
     },
     "ab11af1622d6": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2026-12-08T21:10:11.266Z",
       "certWarned": null
     },
     "ca072974b613": {
