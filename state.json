@@ -26,7 +26,7 @@
       "certWarned": null
     },
     "86c6fcb41924": {
-      "status": "up",
+      "status": "down",
       "fails": 2,
       "failingSince": "2026-12-11T19:40:23.052Z",
       "certWarned": null
