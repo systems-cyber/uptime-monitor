@@ -63,8 +63,8 @@
     },
     "ca072974b613": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2026-12-20T14:10:15.771Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "1e2d1f9f6797": {
@@ -87,8 +87,8 @@
     },
     "b03b9d41ab7d": {
       "status": "up",
-      "fails": 2,
-      "failingSince": "2026-12-20T14:05:13.783Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "60732ec6b10f": {
