@@ -11,7 +11,7 @@
       "status": "up",
       "fails": 0,
       "failingSince": null,
-      "certWarned": null
+      "certWarned": "2027-01-13T14:47:16.000Z"
     },
     "f00b28c246ef": {
       "status": "up",
