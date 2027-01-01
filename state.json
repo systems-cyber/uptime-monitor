@@ -15,8 +15,8 @@
     },
     "f00b28c246ef": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2027-01-01T20:35:29.119Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "a8bac9447909": {
@@ -27,8 +27,8 @@
     },
     "86c6fcb41924": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2027-01-01T20:35:29.119Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "15b0cca3fb6a": {
@@ -63,20 +63,20 @@
     },
     "ca072974b613": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2027-01-01T20:35:29.119Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "1e2d1f9f6797": {
       "status": "up",
-      "fails": 1,
-      "failingSince": "2027-01-01T20:35:29.119Z",
+      "fails": 0,
+      "failingSince": null,
       "certWarned": null
     },
     "40021c1f5f81": {
       "status": "up",
-      "fails": 0,
-      "failingSince": null,
+      "fails": 1,
+      "failingSince": "2027-01-01T20:40:11.841Z",
       "certWarned": null
     },
     "e01e901c8d8b": {
